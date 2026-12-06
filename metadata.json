@@ -1,0 +1,6 @@
+{
+  "name": "Measurely",
+  "description": "Clothing and shoe size recommendation web extension sandbox, AI size chart parser, multi-profile measurement studio, and Manifest V3 extension builder.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

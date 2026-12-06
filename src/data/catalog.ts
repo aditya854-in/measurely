@@ -1,0 +1,386 @@
+import type { MeasurementProfile, SpecDecisionState, StoreProduct } from '../types/sizing';
+
+export const DEFAULT_PROFILES: MeasurementProfile[] = [
+  {
+    id: 'profile-alex',
+    name: 'Alex',
+    relation: 'Self',
+    chestCm: 99,
+    waistCm: 88, // Intentionally creates a realistic M/L split on slim tops!
+    hipCm: 100,
+    shoulderCm: 45.5,
+    inseamCm: 80,
+    footLengthCm: 27.1,
+    footWidth: 'wide',
+    fitPreference: 'regular',
+    betweenSizeStrategy: 'size_up_comfort',
+    preferredRegion: 'US',
+  },
+  {
+    id: 'profile-maya',
+    name: 'Maya',
+    relation: 'Partner',
+    chestCm: 89,
+    waistCm: 73,
+    hipCm: 95,
+    shoulderCm: 40.5,
+    inseamCm: 75,
+    footLengthCm: 24.4,
+    footWidth: 'standard',
+    fitPreference: 'slim',
+    betweenSizeStrategy: 'closest_average',
+    preferredRegion: 'EU',
+  },
+  {
+    id: 'profile-raj',
+    name: 'Raj',
+    relation: 'Gift · Dad',
+    chestCm: 108,
+    waistCm: 96,
+    hipCm: 107,
+    shoulderCm: 48.5,
+    inseamCm: 78,
+    footLengthCm: 27.8,
+    footWidth: 'standard',
+    fitPreference: 'oversized',
+    betweenSizeStrategy: 'anchor_largest',
+    preferredRegion: 'IN',
+  },
+];
+
+export const STORE_PRODUCTS: StoreProduct[] = [
+  {
+    id: 'zara-heavy-tee',
+    platform: 'zara',
+    platformName: 'Zara',
+    url: 'zara.com/us/en/heavyweight-cotton-crewneck-p05584412.html',
+    brand: 'ZARA STUDIO',
+    title: 'Heavyweight Cotton Crewneck Tee',
+    subtitle: '280 GSM combed organic jersey · Structured shoulder',
+    priceLabel: '$45.90',
+    priceValue: 45.9,
+    currency: 'USD',
+    category: 't-shirt',
+    categoryLabel: 'T-Shirt',
+    fabricNote: '100% Organic Cotton · Medium natural stretch',
+    stretchLevel: 'medium',
+    defaultRegion: 'US',
+    imageUrl: '/src/assets/images/product_cotton_tshirt_1796538653467.jpg',
+    colorName: 'Slate Charcoal',
+    colorHex: '#2C3440',
+    extractionMethod: 'Modal Table Hook',
+    hasWideSizing: false,
+    rating: '4.7',
+    reviewCount: 418,
+    sizeChart: [
+      {
+        label: 'XS',
+        regions: { US: 'XS', UK: '34', EU: '44', IN: '36' },
+        inStock: true,
+        chest: { min: 84, max: 89 },
+        waist: { min: 70, max: 75 },
+        shoulder: { min: 41, max: 42.5 },
+      },
+      {
+        label: 'S',
+        regions: { US: 'S', UK: '36', EU: '46', IN: '38' },
+        inStock: true,
+        chest: { min: 90, max: 95 },
+        waist: { min: 76, max: 81 },
+        shoulder: { min: 43, max: 44.5 },
+      },
+      {
+        label: 'M',
+        regions: { US: 'M', UK: '38', EU: '48', IN: '40' },
+        inStock: true,
+        chest: { min: 96, max: 101 },
+        waist: { min: 82, max: 86 },
+        shoulder: { min: 45, max: 46.5 },
+      },
+      {
+        label: 'L',
+        regions: { US: 'L', UK: '42', EU: '52', IN: '42' },
+        inStock: true,
+        chest: { min: 102, max: 108 },
+        waist: { min: 87, max: 93 },
+        shoulder: { min: 47, max: 48.5 },
+      },
+      {
+        label: 'XL',
+        regions: { US: 'XL', UK: '44', EU: '54', IN: '44' },
+        inStock: true,
+        chest: { min: 109, max: 116 },
+        waist: { min: 94, max: 101 },
+        shoulder: { min: 49, max: 51 },
+      },
+    ],
+  },
+  {
+    id: 'myntra-selvedge-jeans',
+    platform: 'myntra',
+    platformName: 'Myntra',
+    url: 'myntra.com/jeans/levis-made/raw-indigo-selvedge-straight/24910822/buy',
+    brand: 'ARC DENIM CO.',
+    title: 'Raw Indigo Selvedge Straight Jeans',
+    subtitle: '14 oz Japanese shuttle-loom twill · Mid rise',
+    priceLabel: '₹6,499',
+    priceValue: 78,
+    currency: 'INR',
+    category: 'jeans',
+    categoryLabel: 'Jeans',
+    fabricNote: '99% Cotton, 1% Elastane · Low stretch',
+    stretchLevel: 'low',
+    defaultRegion: 'IN',
+    imageUrl: '/src/assets/images/product_selvedge_jeans_1796538654238.jpg',
+    colorName: 'Raw Indigo',
+    colorHex: '#1F2A44',
+    extractionMethod: 'DOM Table Scraper',
+    hasWideSizing: false,
+    rating: '4.6',
+    reviewCount: 289,
+    sizeChart: [
+      {
+        label: '28',
+        regions: { US: 'W28', UK: '28', EU: '44', IN: '28' },
+        inStock: true,
+        waist: { min: 71, max: 74 },
+        hip: { min: 88, max: 92 },
+        inseam: { min: 75, max: 77 },
+      },
+      {
+        label: '30',
+        regions: { US: 'W30', UK: '30', EU: '46', IN: '30' },
+        inStock: true,
+        waist: { min: 76, max: 80 },
+        hip: { min: 93, max: 97 },
+        inseam: { min: 77, max: 79 },
+      },
+      {
+        label: '32',
+        regions: { US: 'W32', UK: '32', EU: '48', IN: '32' },
+        inStock: true,
+        waist: { min: 81, max: 85 },
+        hip: { min: 97, max: 101 },
+        inseam: { min: 78, max: 81 },
+      },
+      {
+        label: '34',
+        regions: { US: 'W34', UK: '34', EU: '50', IN: '34' },
+        inStock: true,
+        waist: { min: 86, max: 91 },
+        hip: { min: 101, max: 105 },
+        inseam: { min: 79, max: 82 },
+      },
+      {
+        label: '36',
+        regions: { US: 'W36', UK: '36', EU: '52', IN: '36' },
+        inStock: true,
+        waist: { min: 92, max: 97 },
+        hip: { min: 106, max: 111 },
+        inseam: { min: 79, max: 82 },
+      },
+      {
+        label: '38',
+        regions: { US: 'W38', UK: '38', EU: '54', IN: '38' },
+        inStock: false,
+        waist: { min: 98, max: 103 },
+        hip: { min: 112, max: 117 },
+        inseam: { min: 80, max: 83 },
+      },
+    ],
+  },
+  {
+    id: 'nike-runner-pro',
+    platform: 'nike',
+    platformName: 'Nike',
+    url: 'nike.com/t/pegasus-stride-road-running-shoes-cobalt-white/FD2722-104',
+    brand: 'STRIDE LAB',
+    title: 'Runner Pro Road Running Shoes',
+    subtitle: 'Engineered mesh upper · Dual-density foam midsole',
+    priceLabel: '$139.00',
+    priceValue: 139,
+    currency: 'USD',
+    category: 'running_shoes',
+    categoryLabel: 'Running Shoes',
+    fabricNote: 'Breathable knit mesh · Length-only standard D last',
+    stretchLevel: 'low',
+    defaultRegion: 'US',
+    imageUrl: '/src/assets/images/product_running_shoes_1796538655767.jpg',
+    colorName: 'Chalk / Cobalt',
+    colorHex: '#1D4ED8',
+    extractionMethod: 'Structured JSON-LD',
+    hasWideSizing: false,
+    rating: '4.8',
+    reviewCount: 1204,
+    sizeChart: [
+      {
+        label: 'US 6.5',
+        regions: { US: '6.5', UK: '5.5', EU: '39', IN: '5.5' },
+        inStock: true,
+        footLength: { min: 24.1, max: 24.6 },
+      },
+      {
+        label: 'US 7.5',
+        regions: { US: '7.5', UK: '6.5', EU: '40.5', IN: '6.5' },
+        inStock: true,
+        footLength: { min: 25.0, max: 25.5 },
+      },
+      {
+        label: 'US 8.5',
+        regions: { US: '8.5', UK: '7.5', EU: '42', IN: '7.5' },
+        inStock: true,
+        footLength: { min: 25.9, max: 26.5 },
+      },
+      {
+        label: 'US 9',
+        regions: { US: '9', UK: '8', EU: '42.5', IN: '8' },
+        inStock: true,
+        footLength: { min: 26.6, max: 27.1 },
+      },
+      {
+        label: 'US 9.5',
+        regions: { US: '9.5', UK: '8.5', EU: '43', IN: '8.5' },
+        inStock: true,
+        footLength: { min: 27.2, max: 27.6 },
+      },
+      {
+        label: 'US 10',
+        regions: { US: '10', UK: '9', EU: '44', IN: '9' },
+        inStock: true,
+        footLength: { min: 27.7, max: 28.2 },
+      },
+      {
+        label: 'US 10.5',
+        regions: { US: '10.5', UK: '9.5', EU: '44.5', IN: '9.5' },
+        inStock: true,
+        footLength: { min: 28.3, max: 28.8 },
+      },
+    ],
+  },
+  {
+    id: 'amazon-oxford-shoes',
+    platform: 'amazon',
+    platformName: 'Amazon',
+    url: 'amazon.com/dp/B0D9QX4M72/goodyear-welted-cap-toe-oxford',
+    brand: 'NORTHAMPTON HOUSE',
+    title: 'Goodyear-Welted Cap-Toe Oxford',
+    subtitle: 'Full-grain box calfskin · Closed lacing · Leather sole',
+    priceLabel: '$215.00',
+    priceValue: 215,
+    currency: 'USD',
+    category: 'formal_shoes',
+    categoryLabel: 'Formal Shoes',
+    fabricNote: 'Box calfskin leather · Zero stretch (structured last)',
+    stretchLevel: 'none',
+    defaultRegion: 'UK',
+    imageUrl: '/src/assets/images/product_oxford_shoes_1796538657402.jpg',
+    colorName: 'Obsidian Black',
+    colorHex: '#111318',
+    extractionMethod: 'Vision OCR Fallback',
+    hasWideSizing: false,
+    rating: '4.5',
+    reviewCount: 164,
+    sizeChart: [
+      {
+        label: 'UK 5.5',
+        regions: { US: '6.5', UK: '5.5', EU: '39.5', IN: '5.5' },
+        inStock: true,
+        footLength: { min: 24.1, max: 24.6 },
+      },
+      {
+        label: 'UK 7',
+        regions: { US: '8', UK: '7', EU: '41', IN: '7' },
+        inStock: true,
+        footLength: { min: 25.5, max: 26.1 },
+      },
+      {
+        label: 'UK 8',
+        regions: { US: '9', UK: '8', EU: '42', IN: '8' },
+        inStock: true,
+        footLength: { min: 26.5, max: 27.1 },
+      },
+      {
+        label: 'UK 8.5',
+        regions: { US: '9.5', UK: '8.5', EU: '42.5', IN: '8.5' },
+        inStock: true,
+        footLength: { min: 27.2, max: 27.7 },
+      },
+      {
+        label: 'UK 9',
+        regions: { US: '10', UK: '9', EU: '43', IN: '9' },
+        inStock: true,
+        footLength: { min: 27.8, max: 28.3 },
+      },
+      {
+        label: 'UK 9.5',
+        regions: { US: '10.5', UK: '9.5', EU: '44', IN: '9.5' },
+        inStock: true,
+        footLength: { min: 28.4, max: 29.0 },
+      },
+    ],
+  },
+];
+
+export const SAMPLE_PARSER_INPUTS = [
+  {
+    id: 'zara-html',
+    label: 'Zara HTML Table (cm)',
+    brand: 'Zara',
+    content: `<table>
+  <thead>
+    <tr>
+      <th>Size</th><th>EU</th><th>Chest (cm)</th><th>Waist (cm)</th><th>Shoulder (cm)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>S</td><td>46</td><td>90-95</td><td>76-81</td><td>43-44.5</td></tr>
+    <tr><td>M</td><td>48</td><td>96-101</td><td>82-87</td><td>45-46.5</td></tr>
+    <tr><td>L</td><td>52</td><td>102-108</td><td>88-94</td><td>47-48.5</td></tr>
+    <tr><td>XL</td><td>54</td><td>109-116</td><td>95-102</td><td>49-51</td></tr>
+  </tbody>
+</table>`,
+  },
+  {
+    id: 'amazon-inches',
+    label: 'Amazon Denim Text (inches)',
+    brand: 'Levi’s / Amazon',
+    content: `Size Guide (Inches) - 501 Original Fit Non-Stretch Denim
+US | EU | Waist (in) | Hip (in) | Inseam (in)
+W28 | 44 | 28-29 | 35-36 | 30
+W30 | 46 | 30-31 | 37-38 | 30
+W32 | 48 | 32-33 | 39-40 | 31
+W34 | 50 | 34-35 | 41-42 | 32
+W36 | 52 | 36-37 | 43-44 | 32`,
+  },
+  {
+    id: 'flipkart-shoes',
+    label: 'Messy Shoe Chart (unstructured)',
+    brand: 'Flipkart / Puma',
+    content: `Puma Running Shoes Sizing Notes (standard width D, breathable mesh):
+UK 6 / US 7 / EU 40 / IN 6 fits heel-to-toe 25.0 cm.
+UK 7 / US 8 / EU 41 / IN 7 fits 26.0 cm.
+UK 8 / US 9 / EU 42.5 / IN 8 fits 27.0 cm.
+UK 8.5 / US 9.5 / EU 43 / IN 8.5 fits 27.5 cm.
+UK 9 / US 10 / EU 44 / IN 9 fits 28.0 cm.
+UK 10 / US 11 / EU 45 / IN 10 fits 29.0 cm.`,
+  },
+];
+
+export const DEFAULT_SPEC_DECISIONS: SpecDecisionState = {
+  platforms: ['amazon', 'myntra', 'flipkart', 'zara', 'nike'],
+  universalFallback: true,
+  extractionStrategy: 'hybrid_dom_vision',
+  productDetection: 'schema_nlp_hybrid',
+  unitsSupported: 'cm_and_in',
+  regionalConversion: true,
+  fitAndStretchEnabled: true,
+  betweenSizeDefault: 'size_up_comfort',
+  footWidthHandling: 'auto_half_size',
+  scoreDisplay: 'percentage_all_sizes',
+  uiPlacement: 'both_inline_and_popup',
+  autoSelectButton: 'highlight_and_optional_select',
+  multiProfiles: true,
+  browserTarget: 'chrome_mv3',
+  storageMode: 'local_chrome_storage',
+  aiCostStrategy: 'dom_first_cached_ai',
+};
